@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Orders - MyShop</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6ff;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #5a2ca0;
+        }
+
+        .order {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #ccc;
+        }
+
+        .order h2 {
+            color: #333;
+        }
+
+        .details {
+            background: #f7f7ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .status {
+            color: #11998e;
+            font-weight: bold;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #5a2ca0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📦 My Orders</h1>
+
+    {% if orders %}
+
+        {% for order in orders %}
+
+        <div class="order">
+
+            <h2>🛒 {{ order["product_name"] }}</h2>
+
+            <p>
+                <b>Price:</b>
+                ₹{{ order["price"] }}
+            </p>
+
+            <p>
+                <b>Quantity:</b>
+                {{ order["quantity"] }}
+            </p>
+
+            <p>
+                <b>Total:</b>
+                ₹{{ order["total"] }}
+            </p>
+
+            <p>
+                <b>Status:</b>
+                <span class="status">
+                    {{ order["status"] }}
+                </span>
+            </p>
+
+            <div class="details">
+
+                <h3>👤 Delivery Details</h3>
+
+                <p>
+                    <b>Name:</b>
+                    {{ order["name"] }}
+                </p>
+
+                <p>
+                    <b>Phone:</b>
+                    {{ order["phone"] }}
+                </p>
+
+                <p>
+                    <b>Address:</b>
+                    {{ order["address"] }}
+                </p>
+
+                <p>
+                    <b>City:</b>
+                    {{ order["city"] }}
+                </p>
+
+                <p>
+                    <b>Pincode:</b>
+                    {{ order["pincode"] }}
+                </p>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <h2 style="text-align:center;">
+            No orders yet 😔
+        </h2>
+
+    {% endif %}
+
+    <a href="{{ url_for('home') }}" class="back">
+        ← Continue Shopping
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Cart - MyShop</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            padding: 30px;
+        }
+
+        .container {
+            width: 600px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .item {
+            padding: 15px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .checkout {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: green;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 18px;
+        }
+
+        .remove {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🛒 My Cart</h1>
+
+    <a href="/">← Continue Shopping</a>
+
+    <hr>
+
+    {% if cart %}
+
+        {% for item in cart %}
+
+        <div class="item">
+
+            <h3>{{ item["name"] }}</h3>
+
+            <p>
+                <b>Price:</b> ₹{{ item["price"] }}
+            </p>
+
+            <p>
+                <b>Quantity:</b> {{ item["quantity"] }}
+            </p>
+
+            <p>
+                <b>Total:</b>
+                ₹{{ item["price"] * item["quantity"] }}
+            </p>
+
+            <a class="remove" href="/remove/{{ item['id'] }}">
+                Remove
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+        <h2>Total: ₹{{ total }}</h2>
+
+        {% if session.get("user_id") %}
+
+            <a class="checkout" href="/checkout">
+                🛒 Checkout
+            </a>
+
+        {% else %}
+
+            <p>Please login before placing an order.</p>
+
+            <a href="/login">
+                Login
+            </a>
+
+        {% endif %}
+
+    {% else %}
+
+        <h2>Your cart is empty.</h2>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel - MyShop</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        .navbar {
+            background: #222;
+            color: white;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            margin: 0;
+        }
+
+        .home-btn {
+            background: #fff;
+            color: #222;
+            padding: 9px 16px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .container {
+            width: 95%;
+            margin: 30px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th {
+            background: #222;
+            color: white;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        tr:nth-child(even) {
+            background: #f8f8f8;
+        }
+
+        .btn {
+            padding: 7px 12px;
+            text-decoration: none;
+            border-radius: 5px;
+            color: white;
+            margin: 2px;
+            display: inline-block;
+        }
+
+        .confirm {
+            background: #2196f3;
+        }
+
+        .ship {
+            background: #9c27b0;
+        }
+
+        .deliver {
+            background: #4caf50;
+        }
+
+        .pending {
+            color: orange;
+            font-weight: bold;
+        }
+
+        .confirmed {
+            color: blue;
+            font-weight: bold;
+        }
+
+        .shipped {
+            color: purple;
+            font-weight: bold;
+        }
+
+        .delivered {
+            color: green;
+            font-weight: bold;
+        }
+
+        .product-box {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .product {
+            background: #f8f8f8;
+            padding: 15px;
+            border-radius: 8px;
+            width: 200px;
+        }
+
+        .product h3 {
+            margin-top: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <h2>🛒 MyShop Admin Panel</h2>
+
+        <a href="{{ url_for('home') }}" class="home-btn">
+            Home
+        </a>
+
+    </div>
+
+
+    <div class="container">
+
+        <h1>Dashboard</h1>
+
+
+        <!-- USERS -->
+
+        <div class="card">
+
+            <h2>👥 Registered Users</h2>
+
+            {% if users %}
+
+            <table>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                </tr>
+
+                {% for user in users %}
+
+                <tr>
+
+                    <td>{{ user["id"] }}</td>
+
+                    <td>{{ user["name"] }}</td>
+
+                    <td>{{ user["email"] }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+            {% else %}
+
+            <p>No users registered.</p>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- ORDERS -->
+
+        <div class="card">
+
+            <h2>📦 All Orders</h2>
+
+            {% if orders %}
+
+            <table>
+
+                <tr>
+                    <th>Order ID</th>
+                    <th>User ID</th>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+
+
+                {% for order in orders %}
+
+                <tr>
+
+                    <td>{{ order["id"] }}</td>
+
+                    <td>{{ order["user_id"] }}</td>
+
+                    <td>{{ order["product_name"] }}</td>
+
+                    <td>₹{{ order["price"] }}</td>
+
+                    <td>{{ order["quantity"] }}</td>
+
+                    <td>₹{{ order["total"] }}</td>
+
+
+                    <td>
+
+                        {% if order["status"] == "Pending" %}
+
+                        <span class="pending">
+                            Pending
+                        </span>
+
+                        {% elif order["status"] == "Confirmed" %}
+
+                        <span class="confirmed">
+                            Confirmed
+                        </span>
+
+                        {% elif order["status"] == "Shipped" %}
+
+                        <span class="shipped">
+                            Shipped
+                        </span>
+
+                        {% elif order["status"] == "Delivered" %}
+
+                        <span class="delivered">
+                            Delivered
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        {% if order["status"] == "Pending" %}
+
+                        <a
+                            href="{{ url_for('change_order_status', order_id=order['id'], status='Confirmed') }}"
+                            class="btn confirm">
+                            Confirm
+                        </a>
+
+                        {% elif order["status"] == "Confirmed" %}
+
+                        <a
+                            href="{{ url_for('change_order_status', order_id=order['id'], status='Shipped') }}"
+                            class="btn ship">
+                            Ship
+                        </a>
+
+                        {% elif order["status"] == "Shipped" %}
+
+                        <a
+                            href="{{ url_for('change_order_status', order_id=order['id'], status='Delivered') }}"
+                            class="btn deliver">
+                            Deliver
+                        </a>
+
+                        {% else %}
+
+                        <span>✓ Completed</span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+            {% else %}
+
+            <p>No orders available.</p>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- PRODUCTS -->
+
+        <div class="card">
+
+            <h2>🛍️ Products</h2>
+
+            <div class="product-box">
+
+                {% for product in products %}
+
+                <div class="product">
+
+                    <h3>{{ product["name"] }}</h3>
+
+                    <p>Category: {{ product["category"] }}</p>
+
+                    <strong>
+                        ₹{{ product["price"] }}
+                    </strong>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
